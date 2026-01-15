@@ -8,5 +8,8 @@ export default defineConfig({
   integrations: [icon()],
   vite: {
     plugins: [tailwindcss()]
-  }
+  },
+    server: {
+    allowedHosts: ['726b4d292121.ngrok-free.app'], // ← Tu dominio de ngrok aquí
+  },
 });

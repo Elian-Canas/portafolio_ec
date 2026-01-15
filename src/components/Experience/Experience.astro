@@ -1,0 +1,48 @@
+---
+import Section from "../UI/Section.astro";
+import ExperienceCard from "./ExperienceCard.astro";
+
+// Tus experiencias
+const experiences = [
+  {
+    title: "Desarrollador de Software Middle",
+    company: "Supervisa S.A.S",
+    period: "Septiembre 2024 - Diciembre 2025",
+    highlights: [
+      "Ejecuté refactorización de sistemas de control de acceso, incluyendo actualización de dependencias, optimización de queries y aplicación de patrones de diseño para código mantenible.",
+      "Desarrollo de plataformas de automatización utilizadas en operaciones portuarias, aportando mejoras en eficiencia operativa.",
+      "Desarrollo de soluciones backend modulares en Laravel para automatización de básculas industriales e integración con IoT",
+      "Desarrollé nuevos requerimientos en una plataforma web basada en Ruby on Rails y Vue.js, bajo una arquitectura multitenant con gestión de datos en PostgreSQL, MongoDB y Redis.",
+      "Creación de contenedores Docker multi-stage y pruebas automatizadas con PHPUnit y RSpec",
+      "Implementación de streaming en tiempo real con Node.js, WebSockets y FFmpeg",
+    ],
+    color: "green",
+  },
+  {
+    title: "Desarrollador de Software Junior",
+    company: "Supervisa S.A.S",
+    period: "Marzo 2024 - Agosto 2024",
+    highlights: [
+      "Refactorización de sistema legacy hacia arquitectura modular en Laravel",
+      "Desarrollo de APIs RESTful y sistemas de autenticación con JWT y OAuth2",
+      "Desarrollé soluciones backend robustas para plataformas web con arquitectura multitenant, enfocadas en el control de acceso y en la gestión eficiente de grandes volúmenes de datos.",
+      "Optimización de contenedores Docker y cobertura de pruebas unitarias/integración",
+      "Desarrollé nuevos módulos para una plataforma web con transmisión de video, tableros de tráfico y alertas en tiempo real, aplicando patrones de diseño para mejorar la calidad y mantenibilidad del código.",
+    ],
+    color: "blue",
+  },
+];
+---
+
+<Section id='experience' title='Experiencia Profesional' titleClassName='mb-8'>
+  <div class='max-w-7xl mx-auto px-4 md:px-6'>
+    <p class='text-center text-gray-400 text-lg max-w-3xl mx-auto mb-12'>
+      Mi camino como desarrollador: transformando desafíos complejos en
+      soluciones simples y eficaces.
+    </p>
+
+    <div class='grid grid-cols-1 md:grid-cols-2 gap-8'>
+      {experiences.map((exp) => <ExperienceCard {...exp} />)}
+    </div>
+  </div>
+</Section>

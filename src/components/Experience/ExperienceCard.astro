@@ -1,0 +1,43 @@
+---
+interface Props {
+  title: string;
+  company: string;
+  period: string;
+  highlights: string[];
+  color?: "green" | "blue" | "purple" | "yellow";
+}
+
+const { title, company, period, highlights, color } = Astro.props;
+
+// Define clases según el color
+const badgeColorClass = {
+  green: "bg-green-900/30 text-green-300 border-green-500/50",
+  blue: "bg-blue-900/30 text-blue-300 border-blue-500/50",
+  purple: "bg-purple-900/30 text-purple-300 border-purple-500/50",
+  yellow: "bg-yellow-900/30 text-yellow-300 border-yellow-500/50",
+}[color || "blue"];
+---
+
+<div
+  class='p-6 rounded-xl border border-white/10 hover:border-primary/30 bg-gray-900/50 transition-all duration-300 group hover:shadow-lg hover:shadow-primary/10'
+>
+  <h3 class='text-xl font-bold text-white mb-1'>{title}</h3>
+  <p class='text-gray-300 font-medium mb-3'>{company}</p>
+
+  <span
+    class={`inline-block px-3 py-1 rounded-full text-xs font-medium mb-6 ${badgeColorClass}`}
+  >
+    {period}
+  </span>
+
+  <ul class='space-y-3 text-gray-300 leading-relaxed'>
+    {
+      highlights.map((highlight) => (
+        <li class='flex items-start gap-2'>
+          <span class='text-primary mt-1'>•</span>
+          <span>{highlight}</span>
+        </li>
+      ))
+    }
+  </ul>
+</div>
